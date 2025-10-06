@@ -1,3 +1,6 @@
+import numpy as np
+
+
 def _leer_numero_positivo(mensaje: str) -> float:
 	"""Lee del teclado un número real positivo. Repite hasta obtener un valor válido."""
 	while True:
@@ -58,18 +61,40 @@ class Rectangulo:
 		print(f"Rectángulo -> base={self.base}, altura={self.altura}, área={a}")
 
 
+class Circulo:
+	"""Representa un círculo y permite leer su radio, calcular su área y mostrar el resultado."""
+
+	def __init__(self, radio: float = 0.0) -> None:
+		self.radio = radio
+
+	def leer(self) -> None:
+		"""Lee el radio del círculo desde el teclado (valor positivo)."""
+		print("--- Círculo ---")
+		self.radio = _leer_numero_positivo("Radio: ")
+
+	def area(self) -> float:
+		"""Devuelve el área del círculo: π * radio² usando NumPy."""
+		return np.pi * np.power(self.radio, 2)
+
+	def mostrar(self) -> None:
+		"""Muestra por pantalla los datos y el área calculada."""
+		a = self.area()
+		print(f"Círculo -> radio={self.radio}, área={a}")
+
+
 def ejecutar_menu() -> None:
 	"""Muestra un pequeño menú interactivo para calcular áreas desde la línea de comandos."""
 	opciones = {
 		"1": ("Triángulo", Triangulo),
 		"2": ("Rectángulo", Rectangulo),
+		"3": ("Círculo", Circulo),
 	}
 
 	print("Calculadora de áreas")
 	for k, v in opciones.items():
 		print(f"{k}. {v[0]}")
 
-	elec = input("Elige una figura (1/2): ").strip()
+	elec = input("Elige una figura (1/2/3): ").strip()
 	if elec in opciones:
 		_, Clase = opciones[elec]
 		figura = Clase()
